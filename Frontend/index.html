@@ -1,0 +1,733 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TANISHAA — System Monitoring Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0D12',
+        'on-background': '#E6E8F0',
+        'surface': '#0B0D12',
+        'surface-container-lowest': '#080A0E',
+        'surface-container-low': '#12151C',
+        'surface-container': '#171B24',
+        'surface-container-high': '#1E232F',
+        'surface-container-highest': '#272D3B',
+        'on-surface': '#E6E8F0',
+        'on-surface-variant': '#949BB0',
+        'outline': '#6E758A',
+        'outline-variant': '#252A36',
+        'primary': '#4D8EFF',
+        'on-primary': '#001A42',
+        'primary-container': '#15294A',
+        'on-primary-container': '#ADC6FF',
+        'secondary': '#A078FF',
+        'on-secondary': '#23005C',
+        'secondary-container': '#261945',
+        'on-secondary-container': '#D0BCFF',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#0D291A',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#2D1600',
+        'warning-container': '#2B1E0B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#3C0909',
+        'error-container': '#2F1215',
+        'on-error-container': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-label': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'chart-transition': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'chart-transition': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'chart-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  
+
+    <!-- Main Workspace -->
+    <main class="w-full min-w-0 flex flex-col gap-lg p-lg lg:p-xl">
+
+      <!-- Top Header -->
+      <header class="flex flex-wrap items-center justify-between gap-md pb-lg border-b border-outline-variant">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="mono-label" class="font-mono text-mono-label text-primary">[DEV-NODE-14]</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">14-Core Workstation · 16 GB LPDDR5</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Your system is running smoothly.</h1>
+        </div>
+
+        <!-- TANISHAA BRAND -->
+<div class="flex-1 min-w-[180px] text-center">
+  <h2 class="font-['Great_Vibes'] text-5xl md:text-6xl text-[#D6AE55] whitespace-nowrap">
+    Tanishaa
+  </h2>
+  <p class="font-body text-xs tracking-[0.35em] uppercase text-[#858585] mt-1">
+    TELEMETRY DEVICE
+  </p>
+</div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="flex items-center gap-sm px-md py-xs rounded bg-surface-container border border-outline-variant">
+            <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">schedule</span>
+            <time id="live-datetime" data-design-text-token="mono-label" class="font-mono text-mono-label text-on-surface tabular-nums">Wed, Dec 23, 2026 · 12:53:49</time>
+          </div>
+
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-success-container border border-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="mono-label" class="font-mono text-mono-label text-on-success-container">SYSTEM ONLINE</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Main Performance Cards (4-column grid) -->
+      <section aria-label="Main Performance Metrics" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+
+        <!-- Card 1: CPU Usage -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">
+          <header class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">memory</span>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">CPU Usage</h2>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="mono-label" class="font-mono text-mono-label text-on-primary-container">LIVE</span>
+            </span>
+          </header>
+
+          <div class="flex items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span id="kpi-cpu" data-design-text-token="mono-kpi" class="font-mono text-mono-kpi text-on-surface tabular-nums">22%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">3.82 GHz · 58°C</span>
+            </div>
+            <!-- Small Trend Graph -->
+            <div class="w-24 h-10 shrink-0" aria-label="CPU trend sparkline">
+              <svg viewBox="0 0 96 40" class="w-full h-full overflow-visible">
+                <defs>
+                  <linearGradient id="cpuSparkGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4D8EFF" stop-opacity="0.28"></stop>
+                    <stop offset="100%" stop-color="#4D8EFF" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M0 30 L12 26 L24 28 L36 20 L48 23 L60 15 L72 19 L84 14 L96 18 L96 40 L0 40 Z" fill="url(#cpuSparkGrad)"></path>
+                <path d="M0 30 L12 26 L24 28 L36 20 L48 23 L60 15 L72 19 L84 14 L96 18" fill="none" stroke="#4D8EFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: RAM Usage -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">
+          <header class="flex items-center justify-between gap-xs">
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="material-symbols-outlined text-secondary text-headline-sm" aria-hidden="true">dns</span>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">RAM Usage</h2>
+            </div>
+            <span data-design-text-token="mono-label" class="font-mono text-mono-label text-on-secondary-container tabular-nums shrink-0">11.4/16 GB</span>
+          </header>
+
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="kpi-ram" data-design-text-token="mono-kpi" class="font-mono text-mono-kpi text-on-surface tabular-nums">71%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">4.6 GB free</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden" role="progressbar" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" aria-label="RAM usage 71 percent">
+              <div class="h-2 rounded-full bg-secondary" style="width: 71%;"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Disk Usage -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">
+          <header class="flex items-center justify-between gap-xs">
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">hard_drive</span>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Disk Usage</h2>
+            </div>
+            <span data-design-text-token="mono-label" class="font-mono text-mono-label text-on-surface-variant tabular-nums shrink-0">418/512 GB</span>
+          </header>
+
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="kpi-disk" data-design-text-token="mono-kpi" class="font-mono text-mono-kpi text-on-surface tabular-nums">82%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">NVMe0n1 · 94 GB free</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Disk usage 82 percent">
+              <div class="h-2 rounded-full bg-primary" style="width: 82%;"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Battery -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">
+          <header class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-success text-headline-sm" aria-hidden="true">battery_charging_full</span>
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Battery</h2>
+            </div>
+            <span data-design-text-token="mono-label" class="font-mono text-mono-label text-on-success-container">CHARGING</span>
+          </header>
+
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="kpi-battery" data-design-text-token="mono-kpi" class="font-mono text-mono-kpi text-on-surface tabular-nums">92%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Battery 92 percent">
+              <div class="h-2 rounded-full bg-success" style="width: 92%;"></div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Performance Analytics Section -->
+      <section aria-label="Performance Analytics" class="flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Performance Analytics</span>
+            <span data-design-text-token="mono-label" class="font-mono text-mono-label text-on-surface-variant">// REAL-TIME TELEMETRY</span>
+          </div>
+
+          <!-- Time Filters -->
+          <div class="inline-flex items-center gap-xs p-xs rounded bg-surface-container-low border border-outline-variant" role="group" aria-label="Time window filter">
+            <button type="button" data-range="1m" class="time-filter-btn px-md py-xs rounded font-mono text-mono-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">1 minute</button>
+            <button type="button" data-range="5m" class="time-filter-btn px-md py-xs rounded font-mono text-mono-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">5 minutes</button>
+            <button type="button" data-range="15m" aria-pressed="true" class="time-filter-btn px-md py-xs rounded font-mono text-mono-label bg-primary text-on-primary transition-colors duration-state-change ease-state-change">15 minutes</button>
+            <button type="button" data-range="1h" class="time-filter-btn px-md py-xs rounded font-mono text-mono-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">1 hour</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-lg items-stretch">
+
+          <!-- Large CPU Usage Line Chart -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">CPU Utilization</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Aggregate processor load across 14 cores</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <span id="cpu-chart-stat" data-design-text-token="mono-label" class="font-mono text-mono-label text-on-surface tabular-nums">AVG 26% · PEAK 48%</span>
+              </div>
+            </header>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-md">
+              <svg id="cpu-chart-svg" viewBox="0 0 560 190" class="w-full h-48 overflow-visible" role="img" aria-label="CPU usage line chart">
+                <!-- Populated by modular renderCharts() -->
+              </svg>
+            </div>
+
+            <footer class="flex items-center justify-between text-on-surface-variant">
+              <span data-design-text-token="mono-label" class="font-mono text-mono-label">USER 16% · KERNEL 6%</span>
+              <span id="cpu-window-label" data-design-text-token="mono-label" class="font-mono text-mono-label">WINDOW: 15 MINUTES</span>
+            </footer>
+          </article>
+
+          <!-- RAM Usage History Chart -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">RAM Usage History</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Active memory allocation (16.0 GB physical)</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span id="ram-chart-stat" data-design-text-token="mono-label" class="font-mono text-mono-label text-on-surface tabular-nums">AVG 68% · 11.4 GB</span>
+              </div>
+            </header>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-md">
+              <svg id="ram-chart-svg" viewBox="0 0 560 190" class="w-full h-48 overflow-visible" role="img" aria-label="RAM usage history chart">
+                <!-- Populated by modular renderCharts() -->
+              </svg>
+            </div>
+
+            <footer class="flex items-center justify-between text-on-surface-variant">
+              <span data-design-text-token="mono-label" class="font-mono text-mono-label">CACHED 3.2 GB · SWAP 0.4 GB</span>
+              <span id="ram-window-label" data-design-text-token="mono-label" class="font-mono text-mono-label">WINDOW: 15 MINUTES</span>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- System Alerts Panel -->
+      <section aria-label="System Alerts" class="bg-surface-container-low border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+        <header class="flex flex-wrap items-center justify-between gap-sm">
+          <div class="flex items-center gap-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">System Alerts</h2>
+            <span data-design-text-token="mono-label" class="font-mono text-mono-label text-on-surface-variant">2 CRITICAL · 2 WARNINGS</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Threshold monitor active</span>
+        </header>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-md">
+
+          <!-- Critical: High CPU Usage -->
+          <!-- COMPONENT: alert-error -->
+          <div role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="flex items-center justify-between gap-md p-md rounded bg-error-container border border-outline-variant">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-error text-headline-sm shrink-0" aria-hidden="true">error</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-error-container">Critical: High CPU Usage</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sustained 94% spike on build-worker thread.</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-label" class="font-mono text-mono-label text-on-error-container tabular-nums shrink-0">12:45:02</span>
+          </div>
+
+          <!-- Critical: Low Disk Space -->
+          <!-- COMPONENT: alert-error -->
+          <div role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="flex items-center justify-between gap-md p-md rounded bg-error-container border border-outline-variant">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-error text-headline-sm shrink-0" aria-hidden="true">disc_full</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-error-container">Critical: Low Disk Space</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Scratch volume NVMe1 below 8% free capacity.</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-label" class="font-mono text-mono-label text-on-error-container tabular-nums shrink-0">12:48:19</span>
+          </div>
+
+          <!-- Warning: High RAM Usage -->
+          <!-- COMPONENT: alert-warning -->
+          <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-center justify-between gap-md p-md rounded bg-warning-container border border-outline-variant">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-warning text-headline-sm shrink-0" aria-hidden="true">warning</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">Warning: High RAM Usage</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Memory allocation reached 82% during container sync.</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-label" class="font-mono text-mono-label text-on-warning-container tabular-nums shrink-0">12:41:37</span>
+          </div>
+
+          <!-- Warning: Low Battery -->
+          <!-- COMPONENT: alert-warning -->
+          <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-center justify-between gap-md p-md rounded bg-warning-container border border-outline-variant">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-warning text-headline-sm shrink-0" aria-hidden="true">battery_alert</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">Warning: Low Battery</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Charge dropped to 18% prior to AC adapter reconnect.</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-label" class="font-mono text-mono-label text-on-warning-container tabular-nums shrink-0">11:58:12</span>
+          </div>
+
+        </div>
+      </section>
+
+      </div>
+
+<!-- System Overview Page -->
+<div id="view-system-overview" class="page-view flex flex-col gap-6 hidden" hidden>
+  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+    <div>
+      <h2 class="text-xl font-semibold">System Overview</h2>
+      <p class="text-sm text-slate-400">Host identity, hardware specs, and telemetry pipeline status</p>
+    </div>
+    <div id="ov-status-pill" class="px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300">
+      Telemetry: Checking...
+    </div>
+  </div>
+
+  <!-- Pipeline & Freshness Strip -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="rounded-xl border border-white/10 bg-slate-900/60 p-4">
+      <div class="text-xs uppercase tracking-wider text-slate-400">Last Payload</div>
+      <div id="ov-last-seen" class="mt-1 text-lg font-mono">—</div>
+    </div>
+    <div class="rounded-xl border border-white/10 bg-slate-900/60 p-4">
+      <div class="text-xs uppercase tracking-wider text-slate-400">Data Age</div>
+      <div id="ov-age" class="mt-1 text-lg font-mono">—</div>
+    </div>
+    <div class="rounded-xl border border-white/10 bg-slate-900/60 p-4">
+      <div class="text-xs uppercase tracking-wider text-slate-400">Backend Endpoint</div>
+      <div class="mt-1 text-sm font-mono text-slate-200">POST /api/metrics · GET /api/metrics</div>
+    </div>
+  </div>
+
+  <!-- Specs Table -->
+  <div class="rounded-xl border border-white/10 bg-slate-900/60 overflow-hidden">
+    <table class="w-full text-sm text-left">
+      <tbody class="divide-y divide-white/10">
+        <tr><th class="py-3 px-4 text-slate-400 font-medium w-48">Hostname</th><td id="ov-hostname" class="py-3 px-4 font-mono">—</td></tr>
+        <tr><th class="py-3 px-4 text-slate-400 font-medium">OS / Platform</th><td id="ov-os" class="py-3 px-4 font-mono">—</td></tr>
+        <tr><th class="py-3 px-4 text-slate-400 font-medium">CPU</th><td id="ov-cpu" class="py-3 px-4 font-mono">—</td></tr>
+        <tr><th class="py-3 px-4 text-slate-400 font-medium">Total RAM</th><td id="ov-ram" class="py-3 px-4 font-mono">—</td></tr>
+        <tr><th class="py-3 px-4 text-slate-400 font-medium">Storage / Drives</th><td id="ov-disk" class="py-3 px-4 font-mono">—</td></tr>
+        <tr><th class="py-3 px-4 text-slate-400 font-medium">IP / Network</th><td id="ov-net" class="py-3 px-4 font-mono">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Performance History Page -->
+<div id="view-performance-history" class="page-view flex flex-col gap-md" hidden>
+  <h2 class="font-headline text-headline-lg text-on-surface">Performance History</h2>
+  <p class="text-on-surface-variant">Past CPU, RAM, and Disk graphs will go here.</p>
+</div>
+
+<!-- Alerts & Notifications Page -->
+<div id="view-alerts-notifications" class="page-view flex flex-col gap-md" hidden>
+  <h2 class="font-headline text-headline-lg text-on-surface">Alerts & Notifications</h2>
+  <p class="text-on-surface-variant">Live alert logs will go here.</p>
+</div>
+
+<!-- Settings Page -->
+<div id="view-settings" class="page-view flex flex-col gap-md" hidden>
+  <h2 class="font-headline text-headline-lg text-on-surface">Settings</h2>
+  <p class="text-on-surface-variant">Alert thresholds (like RAM > 85%) will go here.</p>
+</div>
+
+    </main>
+  </div>
+
+  <!-- Modular Telemetry Controller (ready for backend WebSocket/REST integration) -->
+  <script>
+    const TELEMETRY_SERIES = {
+      '1m': {
+        label: '1 MINUTE',
+        xLabels: ['12:52:50', '12:53:05', '12:53:20', '12:53:35', '12:53:50'],
+        cpu: [18, 21, 19, 24, 29, 25, 22, 20, 23, 22],
+        cpuStat: 'AVG 22% · PEAK 29%',
+        ram: [69, 69, 70, 70, 71, 71, 70, 71, 71, 71],
+        ramStat: 'AVG 70% · 11.4 GB'
+      },
+      '5m': {
+        label: '5 MINUTES',
+        xLabels: ['12:48', '12:50', '12:51', '12:52', '12:53'],
+        cpu: [26, 31, 28, 35, 29, 24, 27, 23, 21, 22],
+        cpuStat: 'AVG 27% · PEAK 35%',
+        ram: [64, 65, 67, 68, 70, 69, 70, 71, 71, 71],
+        ramStat: 'AVG 68% · 11.4 GB'
+      },
+      '15m': {
+        label: '15 MINUTES',
+        xLabels: ['12:38', '12:42', '12:46', '12:50', '12:53'],
+        cpu: [20, 24, 48, 34, 28, 22, 26, 19, 24, 22],
+        cpuStat: 'AVG 26% · PEAK 48%',
+        ram: [61, 63, 66, 72, 74, 70, 69, 70, 71, 71],
+        ramStat: 'AVG 68% · 11.4 GB'
+      },
+      '1h': {
+        label: '1 HOUR',
+        xLabels: ['11:55', '12:10', '12:25', '12:40', '12:53'],
+        cpu: [15, 28, 42, 62, 38, 24, 48, 31, 25, 22],
+        cpuStat: 'AVG 33% · PEAK 62%',
+        ram: [54, 58, 62, 67, 65, 68, 72, 70, 71, 71],
+        ramStat: 'AVG 65% · 11.4 GB'
+      }
+    };
+
+    function buildLineChartSVG(svgEl, values, xLabels, strokeColor, gradId) {
+      const W = 560;
+      const H = 190;
+      const padL = 36;
+      const padR = 12;
+      const padT = 12;
+      const padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const gridLevels = [0, 25, 50, 75, 100];
+      let gridHtml = '';
+      gridLevels.forEach((val) => {
+        const y = padT + plotH - (val / 100) * plotH;
+        gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#252A36" stroke-width="1" />`;
+        gridHtml += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#949BB0" font-family="Spline Sans Mono, monospace" font-size="10">${val}%</text>`;
+      });
+
+      let xAxisHtml = '';
+      xLabels.forEach((label, idx) => {
+        const x = padL + (idx / (xLabels.length - 1)) * plotW;
+        xAxisHtml += `<text x="${x}" y="${H - 4}" text-anchor="middle" fill="#949BB0" font-family="Spline Sans Mono, monospace" font-size="10">${label}</text>`;
+      });
+
+      const points = values.map((val, idx) => {
+        const x = padL + (idx / (values.length - 1)) * plotW;
+        const y = padT + plotH - (val / 100) * plotH;
+        return [x.toFixed(1), y.toFixed(1)];
+      });
+
+      const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]} ${p[1]}`).join(' ');
+      const areaPath = `${linePath} L${points[points.length - 1][0]} ${padT + plotH} L${points[0][0]} ${padT + plotH} Z`;
+
+      const lastPt = points[points.length - 1];
+      svgEl.innerHTML = `
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        ${xAxisHtml}
+        <path d="${areaPath}" fill="url(#${gradId})" />
+        <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="4" fill="${strokeColor}" stroke="#080A0E" stroke-width="2" />
+      `;
+    }
+
+    function renderCharts(rangeKey) {
+      const dataset = TELEMETRY_SERIES[rangeKey] || TELEMETRY_SERIES['15m'];
+      const cpuSvg = document.getElementById('cpu-chart-svg');
+      const ramSvg = document.getElementById('ram-chart-svg');
+
+      buildLineChartSVG(cpuSvg, dataset.cpu, dataset.xLabels, '#4D8EFF', 'cpuAreaGrad');
+      buildLineChartSVG(ramSvg, dataset.ram, dataset.xLabels, '#A078FF', 'ramAreaGrad');
+
+      document.getElementById('cpu-chart-stat').textContent = dataset.cpuStat;
+      document.getElementById('ram-chart-stat').textContent = dataset.ramStat;
+      document.getElementById('cpu-window-label').textContent = `WINDOW: ${dataset.label}`;
+      document.getElementById('ram-window-label').textContent = `WINDOW: ${dataset.label}`;
+    }
+
+    document.querySelectorAll('.time-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.time-filter-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('text-on-surface-variant');
+        renderCharts(btn.dataset.range);
+      });
+    });
+
+    renderCharts('15m');
+  </script>
+
+
+<div id="toast-stack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+<script>
+const toastCooldown = new Map(); // alertId -> timestamp
+
+function showToast(alert) {
+  const now = Date.now();
+  const lastShown = toastCooldown.get(alert.id) || 0;
+  if (now - lastShown < 20000) return; // max once every 20s per alert
+  toastCooldown.set(alert.id, now);
+
+  const stack = document.getElementById('toast-stack');
+  const el = document.createElement('div');
+  const isError = alert.level === 'error';
+  el.className = `p-4 rounded border shadow-lg text-sm ${
+    isError
+      ? 'bg-error-container text-on-error-container border-error/40'
+      : 'bg-warning-container text-on-warning-container border-warning/40'
+  }`;
+  el.innerHTML = `
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <div class="font-semibold">${alert.title}</div>
+        <div class="text-xs opacity-90 mt-0.5">${alert.detail}</div>
+      </div>
+      <button type="button" class="text-xs opacity-75 hover:opacity-100" onclick="this.parentElement.parentElement.remove()">✕</button>
+    </div>
+  `;
+  stack.appendChild(el);
+  setTimeout(() => el.remove(), 6000);
+}
+
+function setBar(selector, value) {
+  const bar = document.querySelector(selector);
+  if (!bar || typeof value !== 'number') return;
+  const clamped = Math.max(0, Math.min(100, value));
+  bar.style.width = clamped + '%';
+  bar.parentElement?.setAttribute('aria-valuenow', String(Math.round(clamped)));
+}
+
+async function updateDashboard() {
+  try {
+    const res = await fetch('/api/metrics', { cache: 'no-store' });
+    const data = await res.json();
+
+    if (data.cpu !== undefined) {
+      document.getElementById('kpi-cpu').textContent = data.cpu + '%';
+    }
+    if (data.ram !== undefined) {
+      document.getElementById('kpi-ram').textContent = data.ram + '%';
+      setBar('[aria-label^="RAM usage"] > div', Number(data.ram));
+    }
+    if (data.disk !== undefined) {
+      document.getElementById('kpi-disk').textContent = data.disk + '%';
+      setBar('[aria-label^="Disk usage"] > div', Number(data.disk));
+    }
+    if (data.battery !== undefined && data.battery !== null) {
+      document.getElementById('kpi-battery').textContent = data.battery + '%';
+      setBar('[aria-label^="Battery"] > div', Number(data.battery));
+    }
+
+    if (Array.isArray(data.alerts)) {
+      data.alerts.forEach(showToast);
+    }
+
+  updateOverview(data);
+  } catch (err) {
+    console.error('Could not fetch metrics:', err);
+  }
+}
+
+function updateOverview(data) {
+  if (!data) return;
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val !== undefined && val !== null && val !== '') el.textContent = val;
+  };
+
+  setText('ov-hostname', data.hostname || data.system?.hostname);
+  setText('ov-os', data.os || data.system?.os);
+  setText('ov-cpu', data.cpu_model || data.system?.cpu);
+  setText('ov-ram', data.ram_total || data.system?.ram_total);
+  setText('ov-disk', data.disk_summary || data.system?.disk);
+  setText('ov-net', data.ip_address || data.system?.ip);
+
+  const ts = data.timestamp || data.last_updated || Date.now();
+  const dateObj = new Date(ts);
+  const ageSec = Math.max(0, Math.round((Date.now() - dateObj.getTime()) / 1000));
+
+  setText('ov-last-seen', isNaN(dateObj) ? String(ts) : dateObj.toLocaleTimeString());
+  setText('ov-age', isNaN(ageSec) ? '—' : `${ageSec}s ago`);
+
+  const pill = document.getElementById('ov-status-pill');
+  if (pill) {
+    const stale = isNaN(ageSec) || ageSec > 10;
+    pill.textContent = stale ? 'Telemetry: Stale' : 'Telemetry: Live';
+    pill.className = stale
+      ? 'px-3 py-1 rounded-full text-xs font-medium bg-amber-950 text-amber-300 border border-amber-500/30'
+      : 'px-3 py-1 rounded-full text-xs font-medium bg-emerald-950 text-emerald-300 border border-emerald-500/30';
+  }
+}
+
+function updateClock() {
+  const now = new Date();
+  const el = document.getElementById('live-datetime');
+  if (!el) return;
+  el.textContent = now.toLocaleString('en-US', {
+    weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+  }).replace(',', '');
+}
+
+const NAV_MAP = {
+  '#dashboard': 'view-dashboard',
+  '#system-overview': 'view-system-overview',
+  '#performance-history': 'view-performance-history',
+  '#alerts-notifications': 'view-alerts-notifications',
+  '#settings': 'view-settings',
+};
+
+function showSection(hash) {
+  const targetId = NAV_MAP[hash] || 'view-dashboard';
+  document.querySelectorAll('.page-view').forEach((sec) => {
+    const shouldHide = sec.id !== targetId;
+    sec.hidden = shouldHide;
+    sec.classList.toggle('hidden', shouldHide);
+  });
+}
+
+window.addEventListener('hashchange', () => showSection(location.hash));
+showSection(location.hash);
+
+document.querySelectorAll('nav[aria-label="Primary"] a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', () => {
+    const targetHash = link.getAttribute('href');
+    setTimeout(() => showSection(targetHash || location.hash), 0);
+  });
+});
+
+updateClock();
+updateDashboard();
+setInterval(updateClock, 1000);
+setInterval(updateDashboard, 2000);
+</script>
+
+
+</body></html>
