@@ -1,0 +1,6 @@
+{
+  "Name": "Tanishaa",
+  "ProjectType": "Process",
+  "Description": "Automated PC Monitoring Assistant",
+  "MainFile": "Main.xaml"
+}
